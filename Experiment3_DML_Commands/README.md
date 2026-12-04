@@ -46,124 +46,166 @@ Used to retrieve records from a table.
 SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
---
--- Paste Question 1 here
+<img width="914" height="469" alt="image" src="https://github.com/user-attachments/assets/55046b16-cb9d-4276-b64e-48eef0eeb895" />
+
 
 ```sql
--- Paste your SQL code below for Question 1
+select PatientID,count(Medications) AS AvgMedications
+From MedicalRecords
+Group by PatientID;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="629" height="614" alt="image" src="https://github.com/user-attachments/assets/98908e7c-9c83-4de2-8646-ecb785a088db" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+<img width="944" height="584" alt="image" src="https://github.com/user-attachments/assets/b999ae99-a100-49f6-80ac-7dd678b8b09f" />
 
 ```sql
--- Paste your SQL code below for Question 2
+select Medication, AVG(Dosage) AS AvgDosage
+from Prescriptions
+Group by Medication;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="595" height="759" alt="image" src="https://github.com/user-attachments/assets/54f5089c-cf8d-484f-b3a2-41d0ce8713f7" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+<img width="929" height="389" alt="image" src="https://github.com/user-attachments/assets/ffb627b7-1311-4a7d-823e-97748655731e" />
+
 
 ```sql
--- Paste your SQL code below for Question 3
+select Diagnosis, count(*) as DiagnosisCount
+From MedicalRecords
+Group by Diagnosis
+Order by DiagnosisCount Desc
+LIMIT 1;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1145" height="396" alt="image" src="https://github.com/user-attachments/assets/6fa88200-2fc9-4c7d-9d84-499d7e4884f0" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+<img width="724" height="445" alt="image" src="https://github.com/user-attachments/assets/53eef5e8-aafd-458a-a14a-db19ac96ce5e" />
+
 
 ```sql
--- Paste your SQL code below for Question 4
+select AVG(LENGTH(name)) as avg_name_length
+From customer
+where city = 'Chennai';
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="486" height="339" alt="image" src="https://github.com/user-attachments/assets/e4423053-4945-4d7c-9f57-396130f3282f" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+<img width="929" height="481" alt="image" src="https://github.com/user-attachments/assets/b9186f9b-e356-463a-baf3-025aaa24fe2b" />
+
 
 ```sql
--- Paste your SQL code below for Question 5
+select COUNT(*) as COUNT
+from customer
+where grade IS NOT NULL;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="420" height="346" alt="image" src="https://github.com/user-attachments/assets/641c61db-f232-41ca-b658-79243232033c" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+<img width="686" height="441" alt="image" src="https://github.com/user-attachments/assets/11cb4eab-fffc-405b-ad64-8c2bf998f8ad" />
+
 
 ```sql
--- Paste your SQL code below for Question 6
+select name,email,LENGTH(email) AS min_email_length
+from customer
+order by LENGTH(email) ASC
+LIMIT 1;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="981" height="371" alt="image" src="https://github.com/user-attachments/assets/b13946bd-48ef-41e4-b8a7-a8f8e5c1434f" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+<img width="611" height="432" alt="image" src="https://github.com/user-attachments/assets/bcb7ecd8-5070-4963-ba87-612cdeffe5bc" />
+
 
 ```sql
--- Paste your SQL code below for Question 7
+select COUNT(*) as employees_in_california
+From employee
+where city = 'California';
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="571" height="371" alt="image" src="https://github.com/user-attachments/assets/5c765659-c50b-48b1-af2e-87baad49655d" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+<img width="1219" height="496" alt="image" src="https://github.com/user-attachments/assets/772319c1-563c-4dc1-a59c-1d3f8c3566de" />
+
 
 ```sql
--- Paste your SQL code below for Question 8
+select age, AVG(income)
+From employee
+Group By age
+HAving AVG(income) between 300000 AND 500000;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="546" height="377" alt="image" src="https://github.com/user-attachments/assets/8758373a-c449-4966-abf4-d56f60ff09b5" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+<img width="836" height="531" alt="image" src="https://github.com/user-attachments/assets/3d5ccdfb-eaef-4bf0-909b-8a5b568131ea" />
+
 
 ```sql
--- Paste your SQL code below for Question 9
+select address , AVG(salary)
+from customer1
+group by address
+having AVG(salary) <15000
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="646" height="649" alt="image" src="https://github.com/user-attachments/assets/53f01942-c6e3-476f-afc1-5bb801b7492f" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+<img width="1254" height="466" alt="image" src="https://github.com/user-attachments/assets/6a964e9c-e897-422a-826f-389321e91e6e" />
+
 
 ```sql
--- Paste your SQL code below for Question 10
+select age ,MIN(income)
+from employee
+group by age
+having MIN(income) <400000;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="616" height="429" alt="image" src="https://github.com/user-attachments/assets/4e2ab8ac-4538-4d1c-96b4-4eefcf362953" />
+
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
