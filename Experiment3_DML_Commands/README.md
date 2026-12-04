@@ -46,165 +46,353 @@ Used to retrieve records from a table.
 SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
-<img width="914" height="469" alt="image" src="https://github.com/user-attachments/assets/55046b16-cb9d-4276-b64e-48eef0eeb895" />
+Write a SQL statement to Increase the salary by 500 and email as 'updated' for employees with job ID 'SA_REP' and commission percentage greater than 0.15
 
+Employees table
+
+---------------
+employee_id
+first_name
+last_name
+email
+phone_number
+hire_date
+job_id
+salary
+commission_pct
+manager_id
+department_id
+For example:
+
+Test	Result
+SELECT EMPLOYEE_ID, FIRST_NAME, EMAIL, SALARY, JOB_ID FROM EMPLOYEES 
+WHERE job_id = 'SA_REP' AND EMAIL='updated' LIMIT 5;
+EMPLOYEE_ID  FIRST_NAME  EMAIL       SALARY      JOB_ID
+-----------  ----------  ----------  ----------  ----------
+150          Peter       updated     10500       SA_REP
+151          David       updated     10000       SA_REP
+152          Peter       updated     9500        SA_REP
+153          Christophe  updated     8500        SA_REP
+154          Nanette     updated     8000        SA_REP
+Answer:(penalty regime: 0 %)
 
 ```sql
-select PatientID,count(Medications) AS AvgMedications
-From MedicalRecords
-Group by PatientID;
+update employees
+set salary = salary + 500,
+email='updated'
+where job_id='SA_REP'
+AND commission_pct>0.15;
 ```
 
 **Output:**
 
-<img width="629" height="614" alt="image" src="https://github.com/user-attachments/assets/98908e7c-9c83-4de2-8646-ecb785a088db" />
+
+<img width="1121" height="374" alt="image" src="https://github.com/user-attachments/assets/5f4580bb-33f1-4213-876d-e0ea1e25cc89" />
+
 
 
 **Question 2**
 ---
-<img width="944" height="584" alt="image" src="https://github.com/user-attachments/assets/b999ae99-a100-49f6-80ac-7dd678b8b09f" />
+Write a SQL statement to change the email column of employees table with 'Unavailable' for all employees in employees table.
+
+Employees table
+
+---------------
+employee_id
+first_name
+last_name
+email
+phone_number
+hire_date
+job_id
+salary
+commission_pct
+manager_id
+department_id
+ 
+
+For example:
+
+Test	Result
+SELECT EMPLOYEE_ID,FIRST_NAME,EMAIL FROM EMPLOYEES LIMIT 2;
+EMPLOYEE_ID  FIRST_NAME  EMAIL
+-----------  ----------  -----------
+100          Steven      Unavailable
+101          Neena       Unavailable
+Answer:(penalty regime: 0 %)
 
 ```sql
-select Medication, AVG(Dosage) AS AvgDosage
-from Prescriptions
-Group by Medication;
+update employees
+set email='Unavailable'
 ```
 
 **Output:**
 
-<img width="595" height="759" alt="image" src="https://github.com/user-attachments/assets/54f5089c-cf8d-484f-b3a2-41d0ce8713f7" />
+
+<img width="835" height="327" alt="image" src="https://github.com/user-attachments/assets/d6c0d4ff-4539-48fc-aca9-e8201fa9dea0" />
+
 
 **Question 3**
 ---
-<img width="929" height="389" alt="image" src="https://github.com/user-attachments/assets/ffb627b7-1311-4a7d-823e-97748655731e" />
+
+<img width="775" height="281" alt="image" src="https://github.com/user-attachments/assets/3ff70959-35ea-4d2a-8d1c-ec43499fb24c" />
+
 
 
 ```sql
-select Diagnosis, count(*) as DiagnosisCount
-From MedicalRecords
-Group by Diagnosis
-Order by DiagnosisCount Desc
-LIMIT 1;
+update products 
+set reorder_lvl=20
+where quantity <10 and category ='Snacks';
 ```
 
 **Output:**
 
-<img width="1145" height="396" alt="image" src="https://github.com/user-attachments/assets/6fa88200-2fc9-4c7d-9d84-499d7e4884f0" />
+
+<img width="1457" height="379" alt="image" src="https://github.com/user-attachments/assets/3a70d339-abca-4113-b9f4-9a56e99a2db5" />
+
 
 
 **Question 4**
 ---
-<img width="724" height="445" alt="image" src="https://github.com/user-attachments/assets/53eef5e8-aafd-458a-a14a-db19ac96ce5e" />
+Write a SQL statement to Update the grade of all customers in Chennai city as  5. 
+
+Customer table (customer_id,cust_name,city,grade,salesman_id)
+
+Answer:(penalty regime: 0 %)
+
+
 
 
 ```sql
-select AVG(LENGTH(name)) as avg_name_length
-From customer
-where city = 'Chennai';
+update Customer 
+set grade=5
+where city='Chennai';
 ```
 
 **Output:**
 
-<img width="486" height="339" alt="image" src="https://github.com/user-attachments/assets/e4423053-4945-4d7c-9f57-396130f3282f" />
+
+
+<img width="1196" height="370" alt="image" src="https://github.com/user-attachments/assets/2cf9bc7b-80f9-4e2a-86fb-a7601f0d4ff4" />
+
 
 
 **Question 5**
 ---
-<img width="929" height="481" alt="image" src="https://github.com/user-attachments/assets/b9186f9b-e356-463a-baf3-025aaa24fe2b" />
+Decrease the reorder level by 30 percent where the product name contains 'cream' and quantity in stock is higher than reorder level in the products table.
+
+PRODUCTS TABLE
+
+name               type
+-----------------  ---------------
+product_id         INT
+product_name       VARCHAR(100)
+category           VARCHAR(50)
+cost_price         DECIMAL(10,2)
+sell_price         DECIMAL(10,2)
+reorder_lvl        INT
+quantity           INT
+supplier_id        INT
+ 
+
+For example:
+
+Test	Result
+select changes();
+changes()
+----------
+3
+
 
 
 ```sql
-select COUNT(*) as COUNT
-from customer
-where grade IS NOT NULL;
+update products
+set reorder_lvl = reorder_lvl*0.7
+where product_name LIKE '%cream%'
+and quantity >reorder_lvl;
 ```
 
 **Output:**
 
-<img width="420" height="346" alt="image" src="https://github.com/user-attachments/assets/641c61db-f232-41ca-b658-79243232033c" />
+<img width="1846" height="256" alt="image" src="https://github.com/user-attachments/assets/0bebbd6a-7f94-40d8-a41d-83cf7a2363dd" />
+
 
 
 **Question 6**
 ---
-<img width="686" height="441" alt="image" src="https://github.com/user-attachments/assets/11cb4eab-fffc-405b-ad64-8c2bf998f8ad" />
+Write a SQL query to Delete customers from 'customer' table where 'GRADE' is odd.
+
+Sample table: Customer
+
++-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
+|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
++-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
+| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
+| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
+| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
+For example:
+
+Test	Result
+select changes();
+changes()
+----------
+14
+Answer:(penalty regime: 0 %)
 
 
 ```sql
-select name,email,LENGTH(email) AS min_email_length
-from customer
-order by LENGTH(email) ASC
-LIMIT 1;
+delete from customer
+where GRADE%2=1;
 ```
 
 **Output:**
 
-<img width="981" height="371" alt="image" src="https://github.com/user-attachments/assets/b13946bd-48ef-41e4-b8a7-a8f8e5c1434f" />
+
+<img width="1866" height="315" alt="image" src="https://github.com/user-attachments/assets/2050b65b-b141-4787-a977-90c4f0d5752d" />
+
 
 **Question 7**
 ---
-<img width="611" height="432" alt="image" src="https://github.com/user-attachments/assets/bcb7ecd8-5070-4963-ba87-612cdeffe5bc" />
+Write a SQL query to Delete customers from 'customer' table where 'CUST_COUNTRY' is neither 'India' nor 'USA'.
+
+Sample table: Customer
+
++-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
+|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
++-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
+| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
+| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
+| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
+For example:
+
+Test	Result
+select changes();
+changes()
+----------
+11
+Answer:(penalty regime: 0 %)
 
 
 ```sql
-select COUNT(*) as employees_in_california
-From employee
-where city = 'California';
+delete from customer
+where CUST_COUNTRY<> 'India' AND CUST_COUNTRY<>'USA';
 ```
 
 **Output:**
 
-<img width="571" height="371" alt="image" src="https://github.com/user-attachments/assets/5c765659-c50b-48b1-af2e-87baad49655d" />
+
+<img width="1831" height="366" alt="image" src="https://github.com/user-attachments/assets/3f271712-65b9-40c6-9f2d-ccce787da0b3" />
+
+
+
 
 
 **Question 8**
 ---
-<img width="1219" height="496" alt="image" src="https://github.com/user-attachments/assets/772319c1-563c-4dc1-a59c-1d3f8c3566de" />
+Write a SQL query to Delete a Specific Surgery whose ID is 3
+
+Sample table: Surgeries
+
+attributes: surgery_id, patient_id, surgeon_id, surgery_date
+For example:
+
+Test	Result
+SELECT * FROM surgeries;
+surgery_id  patient_id  surgeon_id  surgery_date
+----------  ----------  ----------  ------------
+1           1           1           2024-01-15
+2           2           2           2024-02-28
+3           3           3           2024-03-25
+surgery_id  patient_id  surgeon_id  surgery_date
+----------  ----------  ----------  ------------
+1           1           1           2024-01-15
+2           2           2           2024-02-28
+Answer:(penalty regime: 0 %)
+
 
 
 ```sql
-select age, AVG(income)
-From employee
-Group By age
-HAving AVG(income) between 300000 AND 500000;
+delete from surgeries
+where surgery_id=3;
 ```
 
 **Output:**
 
-<img width="546" height="377" alt="image" src="https://github.com/user-attachments/assets/8758373a-c449-4966-abf4-d56f60ff09b5" />
+
+<img width="1182" height="425" alt="image" src="https://github.com/user-attachments/assets/ff601df6-c0c5-43b9-8b9b-a77f21fef790" />
+
 
 
 **Question 9**
 ---
-<img width="836" height="531" alt="image" src="https://github.com/user-attachments/assets/3d5ccdfb-eaef-4bf0-909b-8a5b568131ea" />
+Write a SQL query to Delete a Specific Surgery which was made on 28th Feb 2024.
+
+Sample table: Surgeries
+
+attributes: surgery_id, patient_id, surgeon_id, surgery_date
+For example:
+
+Test	Result
+SELECT * FROM surgeries;
+surgery_id  patient_id  surgeon_id  surgery_date
+----------  ----------  ----------  ------------
+1           1           1           2024-01-15
+2           2           2           2024-02-28
+3           3           3           2024-03-25
+surgery_id  patient_id  surgeon_id  surgery_date
+----------  ----------  ----------  ------------
+1           1           1           2024-01-15
+3           3           3           2024-03-25
+Answer:(penalty regime: 0 %)
 
 
 ```sql
-select address , AVG(salary)
-from customer1
-group by address
-having AVG(salary) <15000
+delete from surgeries
+where surgery_date='2024-02-28';
 ```
 
 **Output:**
 
-<img width="646" height="649" alt="image" src="https://github.com/user-attachments/assets/53f01942-c6e3-476f-afc1-5bb801b7492f" />
+
+<img width="1281" height="446" alt="image" src="https://github.com/user-attachments/assets/cc67af5b-e5ac-41cb-a94f-572f2af4670b" />
+
 
 
 **Question 10**
 ---
-<img width="1254" height="466" alt="image" src="https://github.com/user-attachments/assets/6a964e9c-e897-422a-826f-389321e91e6e" />
+Write a SQL query to Delete All Doctors with a NULL Last Name
+
+Sample table: Doctors
+
+attributes : doctor_id, first_name, last_name, specialization
+For example:
+
+Test	Result
+SELECT * FROM doctors;
+doctor_id   first_name  last_name   specialization
+----------  ----------  ----------  --------------
+1           John        Smith       Cardiology
+2           Emily       Johnson     Orthopedics
+3           Michael     Brown       Pediatrics
+4           Febin                   Cardiology
+doctor_id   first_name  last_name   specialization
+----------  ----------  ----------  --------------
+1           John        Smith       Cardiology
+2           Emily       Johnson     Orthopedics
+3           Michael     Brown       Pediatrics
+Answer:(penalty regime: 0 %)
 
 
 ```sql
-select age ,MIN(income)
-from employee
-group by age
-having MIN(income) <400000;
+delete from Doctors
+where last_name IS NULL;
 ```
 
 **Output:**
 
-<img width="616" height="429" alt="image" src="https://github.com/user-attachments/assets/4e2ab8ac-4538-4d1c-96b4-4eefcf362953" />
+
+<img width="1175" height="679" alt="image" src="https://github.com/user-attachments/assets/959ed598-5d42-4799-bbd6-a1c677486438" />
+
 
 
 ## RESULT
